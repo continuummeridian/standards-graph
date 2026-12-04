@@ -27,7 +27,7 @@ sg = "standards_graph.cli:main"
 
 [project.urls]
 Homepage = "https://continuummeridian.com"
-Source = "https://github.com/continuum-meridian/standards-graph"
+Source = "https://github.com/continuummeridian/standards-graph"
 
 [tool.setuptools.packages.find]
 where = ["src"]

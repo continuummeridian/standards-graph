@@ -17,7 +17,7 @@ It answers questions like:
 - *If edition X changes, which other standards that we rely on are affected through references?*
 - *What is the current edition of every standard family we use?*
 
-> **Data note.** This repository ships only the data model, tooling and **synthetic example data**. It does not reproduce the text of any copyrighted standard. You supply your own register (standard numbers, titles and dates are facts you can record; clause text usually is not).
+> **Data note.** This repository ships only the data model, tooling and **worked examples modelled on the kinds of projects our team has delivered** (with invented identifiers, dates and figures). It does not reproduce the text of any copyrighted standard. You supply your own register (standard numbers, titles and dates are facts you can record; clause text usually is not).
 
 ## Install
 
@@ -101,8 +101,8 @@ Early but stable core. See [`CHANGELOG.md`](CHANGELOG.md) and the [roadmap](docs
 
 ## Related projects
 
-- [`transition-planner`](https://github.com/continuum-meridian/transition-planner) – turns a standards change into a prioritised migration plan.
-- [`compliance-as-code`](https://github.com/continuum-meridian/compliance-as-code) – controls, evidence and gap analysis as version-controlled YAML.
+- [`transition-planner`](https://github.com/continuummeridian/transition-planner) – turns a standards change into a prioritised migration plan.
+- [`compliance-as-code`](https://github.com/continuummeridian/compliance-as-code) – controls, evidence and gap analysis as version-controlled YAML.
 
 ## Licence
 
