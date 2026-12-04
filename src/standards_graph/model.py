@@ -111,7 +111,7 @@ class Edition:
     def year(self) -> int | None:
         """Edition year parsed from an ``ID:YYYY`` style identifier, if present."""
         if ":" in self.id:
-            tail = self.id.rsplit(":", 1)[1]
+            tail = self.id.split(":", 1)[1]
             digits = "".join(ch for ch in tail if ch.isdigit())[:4]
             if len(digits) == 4:
                 return int(digits)

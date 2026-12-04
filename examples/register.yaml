@@ -1,0 +1,87 @@
+# Synthetic example register. All identifiers, titles and dates are invented
+# for demonstration and do not describe any real published standard.
+
+standards:
+  - family: EX-100
+    title: Example pipe rehabilitation systems – general requirements
+    body: EXAMPLE-SDO
+    tags: [water, rehabilitation]
+  - family: EX-210
+    title: Example lining systems for gravity sewers
+    body: EXAMPLE-SDO
+    tags: [wastewater, lining]
+  - family: EX-330
+    title: Example asset condition grading
+    body: EXAMPLE-NATIONAL
+    tags: [asset-management]
+  - family: EX-900
+    title: Example guidance on whole-life carbon in buried assets
+    body: EXAMPLE-NATIONAL
+    tags: [carbon, guidance]
+
+editions:
+  - id: EX-100:2011
+    family: EX-100
+    published: 2011-02-01
+    status: superseded
+  - id: EX-100:2018
+    family: EX-100
+    published: 2018-03-01
+    supersedes: [EX-100:2011]
+  - id: EX-100:2024
+    family: EX-100
+    published: 2024-06-15
+    supersedes: [EX-100:2018]
+    transition:
+      ends: 2026-06-15
+    clauses:
+      - number: "1"
+        label: Scope
+      - number: "4"
+        label: Requirements
+        children:
+          - number: "4.1"
+            label: Materials
+          - number: "4.2"
+            label: Installation
+      - number: "5"
+        label: Testing
+
+  - id: EX-210:2016
+    family: EX-210
+    published: 2016-09-01
+  - id: EX-210:2022
+    family: EX-210
+    published: 2022-11-30
+    supersedes: [EX-210:2016]
+    transition:
+      ends: 2024-11-30
+
+  - id: EX-330:2020
+    family: EX-330
+    published: 2020-05-01
+  - id: EX-330:2026
+    family: EX-330
+    published: 2026-03-01
+    supersedes: [EX-330:2020]
+    transition:
+      ends: 2027-03-01
+
+  - id: EX-900:2025
+    family: EX-900
+    published: 2025-10-01
+
+references:
+  - from: EX-210:2022
+    to: EX-100:2024
+    kind: normative
+    clause: "2"
+  - from: EX-210:2022
+    to: EX-330:2020
+    kind: normative
+  - from: EX-330:2026
+    to: EX-210:2022
+    kind: normative
+  - from: EX-900:2025
+    to: EX-100:2024
+    kind: informative
