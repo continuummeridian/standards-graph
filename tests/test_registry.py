@@ -122,9 +122,7 @@ class TestValidation:
         assert "SG301" in codes
 
     def test_detects_dangling_reference(self):
-        reg = Registry.from_dict(
-            {"editions": [{"id": "A:1"}], "references": [{"from": "A:1", "to": "B:9"}]}
-        )
+        reg = Registry.from_dict({"editions": [{"id": "A:1"}], "references": [{"from": "A:1", "to": "B:9"}]})
         assert any(f.code == "SG201" for f in reg.validate())
 
     def test_detects_bad_dates(self):

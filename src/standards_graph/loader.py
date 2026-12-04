@@ -121,7 +121,9 @@ def parse_register(data: Mapping[str, Any]):
         except ValueError as exc:
             raise RegisterLoadError(f"{where}: unknown reference kind {raw.get('kind')!r}") from exc
         references.append(
-            Reference(source=str(raw["from"]), target=str(raw["to"]), kind=kind, clause=str(raw.get("clause", "")))
+            Reference(
+                source=str(raw["from"]), target=str(raw["to"]), kind=kind, clause=str(raw.get("clause", ""))
+            )
         )
 
     return standards, editions, transitions, references

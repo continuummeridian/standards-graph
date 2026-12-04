@@ -68,4 +68,4 @@ def test_mermaid_shapes():
     assert m.startswith("flowchart LR")
     assert "superseded by" in m
     assert "-.->" in m  # informative reference
-    assert "==>" in m   # normative reference
+    assert "==>" in m  # normative reference

@@ -87,7 +87,9 @@ class Registry:
     def current_edition(self, family: str, as_of: date | None = None) -> str | None:
         """The newest edition of ``family`` that is current on ``as_of``."""
         as_of = as_of or date.max
-        current = [e for e in self.family_editions(family) if self.status(e.id, as_of) is EditionStatus.CURRENT]
+        current = [
+            e for e in self.family_editions(family) if self.status(e.id, as_of) is EditionStatus.CURRENT
+        ]
         return current[-1].id if current else None
 
     def superseded(self, as_of: date) -> list[Edition]:
@@ -200,7 +202,14 @@ class Registry:
                 else:
                     o = self.editions[old]
                     if o.published and ed.published and o.published > ed.published:
-                        f.append(Finding(Severity.ERROR, "SG103", f"published before the edition it supersedes ({old})", ed.id))
+                        f.append(
+                            Finding(
+                                Severity.ERROR,
+                                "SG103",
+                                f"published before the edition it supersedes ({old})",
+                                ed.id,
+                            )
+                        )
             if ed.transition_ends and ed.published and ed.transition_ends < ed.published:
                 f.append(Finding(Severity.ERROR, "SG104", "transition ends before publication", ed.id))
             if ed.withdrawn and ed.published and ed.withdrawn < ed.published:
@@ -212,7 +221,14 @@ class Registry:
         for ref in self.references:
             for end in (ref.source, ref.target):
                 if end not in self.editions:
-                    f.append(Finding(Severity.ERROR, "SG201", f"reference to unknown edition {end!r}", f"{ref.source}->{ref.target}"))
+                    f.append(
+                        Finding(
+                            Severity.ERROR,
+                            "SG201",
+                            f"reference to unknown edition {end!r}",
+                            f"{ref.source}->{ref.target}",
+                        )
+                    )
             if ref.source == ref.target:
                 f.append(Finding(Severity.ERROR, "SG202", "edition references itself", ref.source))
         for cycle in self._supersession_cycles():

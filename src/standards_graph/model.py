@@ -33,7 +33,7 @@ class EditionStatus(str, Enum):
 class ReferenceKind(str, Enum):
     """How one edition depends on another."""
 
-    NORMATIVE = "normative"      # the referenced document is indispensable
+    NORMATIVE = "normative"  # the referenced document is indispensable
     INFORMATIVE = "informative"  # cited for information only
 
     @classmethod
