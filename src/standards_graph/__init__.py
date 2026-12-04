@@ -1,6 +1,6 @@
 """standards-graph: a typed, queryable graph of technical standards.
 
-Maintained by Continuum Meridian Ventures Limited (Standards Transition Intelligence).
+Maintained by Continuum Meridian Ventures Ltd (Standards Transition Intelligence).
 """
 
 from .errors import Finding, RegisterLoadError, Severity, StandardsGraphError, UnknownEditionError

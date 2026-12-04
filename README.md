@@ -2,7 +2,7 @@
 
 **A typed, queryable graph of technical standards, their editions, and the transitions between them.**
 
-`standards-graph` is an open-source library from [Continuum Meridian Ventures Limited](https://continuummeridian.com) and its Standards Transition Intelligence (STI) practice. It gives engineering, compliance and asset-management teams a single, machine-readable model of:
+`standards-graph` is an open-source library from [Continuum Meridian Ventures Ltd](https://continuummeridian.com) and its Standards Transition Intelligence (STI) practice. It gives engineering, compliance and asset-management teams a single, machine-readable model of:
 
 - **Standards and editions** – a standard is a family; each published edition is a node with its own status and dates.
 - **Supersession** – which edition replaces which, including partial supersession and withdrawn editions.
@@ -108,4 +108,4 @@ Early but stable core. See [`CHANGELOG.md`](CHANGELOG.md) and the [roadmap](docs
 
 Apache 2.0. See [`LICENSE`](LICENSE).
 
-© 2026 Continuum Meridian Ventures Limited Registered in England and Wales, company number 17570258.
+© 2026 Continuum Meridian Ventures Ltd Registered in England and Wales, company number 17570258.
