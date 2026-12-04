@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from collections import defaultdict, deque
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Iterable, Iterator, Mapping
 
 from .errors import Finding, Severity, UnknownEditionError
 from .loader import load_yaml, parse_register
@@ -45,11 +45,11 @@ class Registry:
 
     # ------------------------------------------------------------------ build
     @classmethod
-    def from_yaml(cls, path: str | Path) -> "Registry":
+    def from_yaml(cls, path: str | Path) -> Registry:
         return cls(*load_yaml(path))
 
     @classmethod
-    def from_dict(cls, data: Mapping) -> "Registry":
+    def from_dict(cls, data: Mapping) -> Registry:
         return cls(*parse_register(data))
 
     # ---------------------------------------------------------------- lookups
@@ -103,7 +103,7 @@ class Registry:
             prev = [p for p in self.editions[cur].supersedes if p in self.editions and p not in seen]
             if not prev:
                 break
-            cur = sorted(prev)[0]
+            cur = min(prev)
             seen.add(cur)
             back.append(cur)
         fwd: list[str] = []
@@ -112,7 +112,7 @@ class Registry:
             nxt = [n for n in self.editions[cur].superseded_by if n not in seen]
             if not nxt:
                 break
-            cur = sorted(nxt)[0]
+            cur = min(nxt)
             seen.add(cur)
             fwd.append(cur)
         return list(reversed(back)) + [edition_id] + fwd

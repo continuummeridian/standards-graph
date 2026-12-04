@@ -20,7 +20,7 @@ class EditionStatus(str, Enum):
     WITHDRAWN = "withdrawn"
 
     @classmethod
-    def parse(cls, value: str | None) -> "EditionStatus | None":
+    def parse(cls, value: str | None) -> EditionStatus | None:
         if value is None:
             return None
         try:
@@ -37,7 +37,7 @@ class ReferenceKind(str, Enum):
     INFORMATIVE = "informative"  # cited for information only
 
     @classmethod
-    def parse(cls, value: str | None) -> "ReferenceKind":
+    def parse(cls, value: str | None) -> ReferenceKind:
         if value is None:
             return cls.NORMATIVE
         return cls(value.strip().lower())
@@ -83,7 +83,7 @@ class Clause:
 
     number: str
     label: str = ""
-    children: tuple["Clause", ...] = ()
+    children: tuple[Clause, ...] = ()
 
     def walk(self):
         yield self

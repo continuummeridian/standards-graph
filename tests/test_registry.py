@@ -3,7 +3,13 @@ from pathlib import Path
 
 import pytest
 
-from standards_graph import EditionStatus, Registry, RegisterLoadError, Severity, UnknownEditionError
+from standards_graph import (
+    EditionStatus,
+    RegisterLoadError,
+    Registry,
+    Severity,
+    UnknownEditionError,
+)
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "register.yaml"
 
