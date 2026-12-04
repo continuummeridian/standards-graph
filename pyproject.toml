@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "standards-graph"
+version = "0.3.0"
+description = "A typed, queryable graph of technical standards, editions and transitions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Continuum Meridian Ventures Ltd", email = "github@continuummeridian.com" }]
+keywords = ["standards", "compliance", "engineering", "transition", "graph"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+sg = "standards_graph.cli:main"
+
+[project.urls]
+Homepage = "https://continuummeridian.com"
+Source = "https://github.com/continuum-meridian/standards-graph"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
